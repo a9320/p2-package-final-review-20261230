@@ -1,0 +1,24 @@
+test_allowed_imports_pass (tests.test_architecture_imports.TestImportDirection.test_allowed_imports_pass)
+正控：合法 import 不报。 ... ok
+test_blacklist_modules_exist (tests.test_architecture_imports.TestImportDirection.test_blacklist_modules_exist)
+自检：黑名单里的 agent.* 必须对应真实模块（防止拼写错导致漏拦）。 ... ok
+test_no_banned_imports (tests.test_architecture_imports.TestImportDirection.test_no_banned_imports) ... ok
+test_no_file_io_network_subprocess (tests.test_architecture_imports.TestImportDirection.test_no_file_io_network_subprocess) ... ok
+test_no_scan_directory_text (tests.test_architecture_imports.TestImportDirection.test_no_scan_directory_text) ... ok
+test_package_has_expected_modules (tests.test_architecture_imports.TestImportDirection.test_package_has_expected_modules)
+验证包内确实存在预期模块（防止空壳）。 ... ok
+test_violating_from_agent_import_detected (tests.test_architecture_imports.TestImportDirection.test_violating_from_agent_import_detected)
+负控：from agent import gates（module='agent'，names 含 gates）必须报。 ... ok
+test_violating_from_agent_task_runner_detected (tests.test_architecture_imports.TestImportDirection.test_violating_from_agent_task_runner_detected)
+负控：from agent import task_runner 必须报。 ... ok
+test_violating_import_is_detected (tests.test_architecture_imports.TestImportDirection.test_violating_import_is_detected)
+自检：喂违规 import 必须报（直接模块名）。 ... ok
+test_violating_relative_import_detected (tests.test_architecture_imports.TestImportDirection.test_violating_relative_import_detected)
+负控：from .. import gates（相对导入）必须报。 ... ok
+test_violating_relative_import_task_runner_detected (tests.test_architecture_imports.TestImportDirection.test_violating_relative_import_task_runner_detected)
+负控：from .. import task_runner 必须报。 ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.226s
+
+OK
